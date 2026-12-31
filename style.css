@@ -18,8 +18,8 @@ body {
 }
 
 body {
-    min-height: 100vh;
     background: #080808;
+    min-height: 100vh;
 }
 
 /* =====================================
@@ -52,7 +52,6 @@ body {
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-
     list-style: none;
     gap: 20px;
 }
@@ -61,7 +60,7 @@ body {
     color: white;
     text-decoration: none;
     font-size: 14px;
-    transition: color 0.4s ease;
+    transition: color 0.2s ease;
 }
 
 .navbar ul a:hover {
@@ -69,14 +68,17 @@ body {
 }
 
 /* =====================================
-   MAIN MENU IMAGE
+   RESPONSIVE MAIN MENU IMAGE
 ===================================== */
 
 .logo-img {
     display: block;
+
     width: 100%;
     max-width: 100%;
     height: auto;
+
+    object-fit: contain;
 }
 
 /* =====================================
@@ -94,10 +96,10 @@ body {
 }
 
 .thumbell img {
+    display: block;
     width: 100%;
     height: 100%;
     min-width: 0;
-    display: block;
 
     object-fit: cover;
     border-radius: 5px;
@@ -119,18 +121,19 @@ body {
     justify-content: center;
     align-items: center;
 
-    padding: 15px;
+    padding: 12px;
 
     background: rgba(0, 0, 0, 0.96);
 
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 
     z-index: 9999;
 
     transition:
-        opacity 0.5s ease,
-        visibility 0.5s ease;
+        opacity 0.2s ease,
+        visibility 0s linear 0.2s;
 }
 
 /* POPUP ACTIVE */
@@ -138,6 +141,11 @@ body {
 .image-popup.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0s;
 }
 
 /* POPUP IMAGE */
@@ -148,17 +156,18 @@ body {
     width: auto;
     height: auto;
 
-    max-width: 90vw;
-    max-height: 85vh;
-    max-height: 85dvh;
+    max-width: 94vw;
+    max-height: 84vh;
+    max-height: 84dvh;
 
     object-fit: contain;
+
     border-radius: 10px;
 
-    transform: scale(0.5);
+    transform: scale(0.92);
 
     transition:
-        transform 0.6s cubic-bezier(.2,.8,.2,1);
+        transform 0.22s ease;
 }
 
 /* ZOOM ANIMATION */
@@ -172,15 +181,15 @@ body {
 .close-popup {
     position: absolute;
     top: 20px;
-    right: 30px;
+    right: 25px;
 
     color: white;
-    font-size: 45px;
+    font-size: 42px;
 
     cursor: pointer;
     z-index: 10000;
 
-    transition: color 0.3s ease;
+    transition: color 0.2s ease;
 }
 
 .close-popup:hover {
@@ -240,14 +249,11 @@ body {
         font-size: 11px;
     }
 
-    /* MAIN IMAGE */
-
     .logo-img {
         width: 100%;
+        max-width: 100%;
         height: auto;
     }
-
-    /* PHOTO GRID */
 
     .thumbell {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -256,19 +262,14 @@ body {
         padding: 6px;
     }
 
-    /* POPUP */
-
     .image-popup {
-        padding: 10px;
+        padding: 8px;
     }
 
     .image-popup img {
         max-width: 96vw;
         max-height: 82dvh;
-        object-fit: contain;
     }
-
-    /* CLOSE BUTTON */
 
     .close-popup {
         top: 12px;
